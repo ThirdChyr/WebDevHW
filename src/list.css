@@ -1,0 +1,211 @@
+/* list.css
+   Modern card-style list for the Book List component
+   Usage: import this file into the component (or put inside global CSS)
+*/
+ 
+/* Theme variables */
+:root{
+  --bg: #0f1724;            /* deep background */
+  --card: #0b1220;          /* card background */
+  --muted: #94a3b8;         /* muted text */
+  --text: #e6eef8;          /* main text */
+  --accent: #6ee7b7;        /* accent / price */
+  --accent-2: #60a5fa;      /* secondary accent */
+  --glass: rgba(255,255,255,0.04);
+  --radius: 12px;
+  --shadow: 0 8px 24px rgba(2,6,23,0.6);
+  --gap: 18px;
+  --max-width: 980px;
+  --transition: 220ms cubic-bezier(.2,.9,.3,1);
+  --font-sans: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+ 
+/* Page background (only if you want the container centered on page) */
+.body--booklist {
+  background: linear-gradient(180deg, #071129 0%, #071827 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  font-family: var(--font-sans);
+  color: #2c3e50;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+ 
+/* Main container */
+.booklist {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: calc(var(--radius) + 4px);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  box-sizing: border-box;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+ 
+/* Header / search row */
+.booklist__search-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+ 
+.booklist__label {
+  font-size: 14px;
+  color: var(--muted);
+  min-width: 72px;
+}
+ 
+/* Search input style */
+.booklist__search {
+  flex: 1 1 320px;
+  background: var(--glass);
+  border: 1px solid rgba(255,255,255,0.04);
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: #2c3e50;
+  outline: none;
+  font-size: 15px;
+  transition: box-shadow var(--transition), transform var(--transition);
+  -webkit-appearance: none;
+  box-sizing: border-box;
+}
+.booklist__search::placeholder { color: #9fb0c8; font-weight: 500; }
+.booklist__search:focus {
+  box-shadow: 0 6px 18px rgba(96,165,250,0.08), 0 1px 0 rgba(96,165,250,0.06) inset;
+  transform: translateY(-1px);
+  border-color: rgba(96,165,250,0.35);
+}
+ 
+/* List layout: grid of cards */
+.booklist__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+ 
+/* Card / list item */
+.booklist__item {
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+  border-radius: var(--radius);
+  padding: 14px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 240px;
+  border: 1px solid rgba(255,255,255,0.03);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+ 
+/* Hover / focus effect */
+.booklist__item:hover,
+.booklist__item:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(2,6,23,0.6);
+  border-color: rgba(110,231,183,0.09);
+}
+ 
+/* Image area */
+.booklist__cover {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));
+  border-radius: 8px;
+  padding: 8px;
+}
+ 
+/* Title / meta */
+.booklist__title {
+  font-size: 15px;
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* truncate long titles */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 38px;
+}
+ 
+.booklist__author {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+  margin-bottom: 8px;
+}
+ 
+/* Price badge and action row */
+.booklist__meta-row {
+  margin-top: auto; /* push to bottom */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+ 
+/* Price pill */
+.booklist__price {
+  background: linear-gradient(90deg, rgba(110,231,183,0.12), rgba(96,165,250,0.06));
+  color: var(--accent);
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  border: 1px solid rgba(110,231,183,0.08);
+  box-shadow: 0 4px 12px rgba(96,165,250,0.03);
+}
+ 
+/* Optional small buy button style (if you add button later) */
+.booklist__btn {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #06202a;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--transition);
+}
+.booklist__btn:active { transform: translateY(1px) }
+ 
+/* Empty state */
+.booklist__empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted);
+  padding: 18px;
+  font-size: 15px;
+  background: rgba(255,255,255,0.01);
+  border-radius: 10px;
+}
+ 
+/* Responsive adjustments */
+@media (max-width: 720px) {
+  :root { --gap: 14px; }
+  .booklist__cover { height: 140px; }
+  .booklist { padding: 16px; }
+}
+ 
+@media (max-width: 420px) {
+  .booklist__grid { grid-template-columns: 1fr; }
+  .booklist__search-row { gap: 8px; }
+  .booklist__label { display: none; } /* save space */
+}
+ 
